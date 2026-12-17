@@ -147,10 +147,3 @@ Tests use fake credentials and mocked external services; they do not send email 
 The suite contains 18 backend tests and 3 frontend tests. Node.js is needed for the frontend tests,
 but not to serve the website. Automated checks do not replace the live demo checks above.
 `GET /api/health` checks that the API is running, not that external services are available.
-
-## Demo scope
-This is an interview prototype, not a production insurance adjudication system. Policies are
-demo records, not tied to verified policyholders. Automatic approval is a demo status, not a payout.
-Before real use: verify policy ownership, implement independent damage/amount assessment,
-transactional audit/decision writes, durable background jobs, request limits, malware scanning,
-and concurrency-safe duplicate prevention. Gemini self-reported confidence is not calibrated risk.
