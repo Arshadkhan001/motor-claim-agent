@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motor Claims</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <!-- Login -->
+  <main id="auth-view" class="auth" hidden>
+    <section class="panel">
+      <h1>Motor claims, decided in minutes</h1>
+      <p class="muted">Upload what happened and your proof. Clear claims are approved automatically; anything unclear goes to a person.</p>
+
+      <button id="google-btn" class="btn btn-outline" type="button">Continue with Google</button>
+      <p class="muted">Sign in securely with your Google account to submit and track claims.</p>
+      <p id="auth-msg" class="msg" role="status"></p>
+    </section>
+  </main>
+
+  <!-- App -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <strong>Motor Claims</strong>
+      <nav>
+        <button class="tab active" data-tab="new">New claim</button>
+        <button class="tab" data-tab="mine">My claims</button>
+        <button class="tab" data-tab="review" id="review-tab" hidden>Review queue</button>
+      </nav>
+      <span class="who"><span id="who"></span> <button id="logout-btn" class="btn-link">Log out</button></span>
+    </header>
+
+    <main class="content">
+      <section id="tab-new" class="tab-panel">
+        <h2>Submit a claim</h2>
+        <label for="description">What happened?</label>
+        <textarea id="description" rows="6" placeholder="Include your policy number, vehicle number, date, place and what was damaged."></textarea>
+        <label for="files">Proof: photos, police report, repair estimate (PDF, JPG, PNG, up to 5 files, 5 MB each)</label>
+        <input id="files" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp">
+        <button id="submit-btn" class="btn" type="button">Submit claim</button>
+        <p id="submit-msg" class="msg" role="status"></p>
+        <div id="result"></div>
+      </section>
+
+      <section id="tab-mine" class="tab-panel" hidden>
+        <h2>My claims</h2>
+        <div id="mine-list"></div>
+      </section>
+
+      <section id="tab-review" class="tab-panel" hidden>
+        <h2>Waiting for a human decision</h2>
+        <div id="review-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="/config.js"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
